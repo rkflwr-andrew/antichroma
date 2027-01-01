@@ -4,8 +4,6 @@ plugins {
 	id "maven-publish"
 }
 
-sourceSets.main.java.srcDir "../common/src/main/java"
-
 version = project.mod_version
 group = project.maven_group
 

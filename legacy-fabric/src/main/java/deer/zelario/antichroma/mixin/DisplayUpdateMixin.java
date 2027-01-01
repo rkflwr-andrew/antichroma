@@ -1,18 +1,29 @@
 package deer.zelario.antichroma.mixin;
 
-import deer.zelario.antichroma.Antichroma;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.render.LoadingScreenRenderer;
-import org.lwjgl.opengl.Display;
+import org.lwjgl.LWJGLUtil;
+import org.lwjgl.opengl.PixelFormat;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
+import org.spongepowered.asm.mixin.injection.ModifyArg;
 
-@Mixin({Minecraft.class, LoadingScreenRenderer.class})
-public class DisplayUpdateMixin {
-	@Redirect(method = "*", at = @At(value = "INVOKE", target = "Lorg/lwjgl/opengl/Display;update()V"), remap = false)
-	private void antichroma$update() {
-		Antichroma.beforeDisplayUpdate();
-		Display.update();
+@Mixin(Minecraft.class)
+abstract class AntichromaMixin {
+	@ModifyArg(
+			method = "initializeGame()V",
+			at = @At(
+					value = "INVOKE",
+					target = "Lorg/lwjgl/opengl/Display;create(Lorg/lwjgl/opengl/PixelFormat;)V",
+					remap = false
+			),
+			index = 0,
+			require = 1
+	)
+	private PixelFormat legacyMacRgb$chooseFormat(PixelFormat format) {
+		if (LWJGLUtil.getPlatform() == LWJGLUtil.PLATFORM_MACOSX
+				&& format.getAlphaBits() < 8) {
+			return format.withAlphaBits(8);
+		}
+		return format;
 	}
 }
