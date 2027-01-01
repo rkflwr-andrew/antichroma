@@ -7,6 +7,9 @@
   "authors": [
     "zelario12"
   ],
+  "contact": {
+    "homepage": "https://github.com/rkflwr-andrew/antichroma"
+  },
   "license": "MIT",
   "icon": "assets/antichroma/icon.png",
   "environment": "client",
