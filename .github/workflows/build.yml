@@ -14,6 +14,7 @@ jobs:
           distribution: temurin
           java-version: 21
       - run: cd legacy-fabric && bash ./gradlew build
+      - run: cd ornithe && bash ./gradlew build
       - run: gh release create "$GITHUB_REF_NAME" $(find */build/libs -name '*.jar' ! -name '*-sources.jar') --generate-notes
         env:
           GH_TOKEN: ${{ github.token }}
