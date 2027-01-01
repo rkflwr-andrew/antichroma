@@ -6,7 +6,7 @@ antichroma is a legacy fabric mod which fixes an issue of old versions of Minecr
 |:------:|:-----:|
 | ![Red and blue swapped](docs/before.png) | ![Correct colors](docs/after.png) |
 
-Antichroma renders the window to a texture and re-inverts it before it gets shown, which is sort of a "patch" to this issue. It's not a fix to the base cause but it's probably good enough.
+Antichroma fixes the color issue by requesting the colors in a format which does not get misinterpreted by macOS (thanks jojoe).
 
 Currently only for mc1.0-1.5.2.
 
