@@ -8,6 +8,6 @@ antichroma is a legacy fabric mod which fixes an issue of old versions of Minecr
 
 Antichroma renders the window to a texture and re-inverts it before it gets shown, which is sort of a "patch" to this issue. It's not a fix to the base cause but it's probably good enough.
 
-Currently only for mc 1.3-1.5.2. I might make a version for release versions of Minecraft before 1.3 sometime in the future.
+Currently only for mc1.0-1.5.2.
 
 made by zelario12 (rkflwr-andrew)
